@@ -68,7 +68,7 @@ a { color: var(--acento); }
 .barra nav { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
 .anio {
     background: var(--acento);
-    color: #fff;
+    color: var(--sobre-acento, #fff);
     padding: 6px 16px;
     border-radius: 999px;
     box-shadow: var(--brillo);
@@ -93,7 +93,7 @@ a { color: var(--acento); }
     font-family: inherit;
 }
 .boton:hover { background: #f3f1ff; }
-.boton.principal { background: var(--acento); color: #fff; box-shadow: var(--brillo); }
+.boton.principal { background: var(--acento); color: var(--sobre-acento, #fff); box-shadow: var(--brillo); }
 .boton.principal:hover { background: #5a4bd6; }
 .boton.grande { font-size: 1.25rem; padding: 16px 28px; }
 .boton.pequeno { font-size: 0.9rem; padding: 6px 12px; }
@@ -277,3 +277,105 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bor
 th { color: var(--suave); font-weight: 600; font-size: 0.9rem; }
 .evolucion td, .evolucion th { text-align: center; }
 .evolucion td:first-child, .evolucion th:first-child { text-align: left; }
+
+/* =====================================================================
+   ELEGIR JUEGO (index.php)
+   ===================================================================== */
+.elegir-juego { width: 100%; max-width: 900px; text-align: center; }
+.elegir-juego h1 { font-size: 2.2rem; margin-bottom: 24px; }
+.juegos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+.juego {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--texto); padding: 34px 26px;
+    border: 3px solid var(--borde); transition: all 0.2s;
+}
+.juego:hover { border-color: var(--acento); box-shadow: var(--brillo); }
+.juego strong { font-size: 1.6rem; }
+.juego small { color: var(--suave); }
+.juego-mercado { background: #22252c; color: #eceef2; border-color: #363a44; }
+.juego-mercado small { color: #a5abb8; }
+.icono-juego { font-size: 3.4rem; line-height: 1; }
+
+/* =====================================================================
+   MERCADO EN JUEGO · tema oscuro
+   Las páginas de empresa cambian --fondo, --tarjeta y --acento por los de su color.
+   ===================================================================== */
+body.tema-mercado {
+    --fondo: #16181d;
+    --tarjeta: #22252c;
+    --borde: #363a44;
+    --texto: #eceef2;
+    --suave: #a5abb8;
+    --acento: #8b7ff5;
+    --acento-claro: #5b51b8;
+    --brillo: 0 0 18px rgba(139, 127, 245, 0.35);
+    --verde-claro: rgba(31, 179, 107, 0.16);
+    --rojo-claro: rgba(229, 72, 77, 0.16);
+    background: var(--fondo);
+    color: var(--texto);
+}
+.tema-mercado .tarjeta { box-shadow: none; }
+.tema-mercado .barra { box-shadow: none; }
+.tema-mercado .boton { background: transparent; }
+.tema-mercado .boton:hover { background: rgba(255, 255, 255, 0.07); }
+.tema-mercado .boton.principal { background: var(--acento); }
+.tema-mercado .boton.peligro:hover { background: var(--rojo-claro); }
+.tema-mercado .aviso { background: rgba(139, 127, 245, 0.12); }
+.tema-mercado .aviso.malo { background: var(--rojo-claro); }
+.tema-mercado input[type=password] { background: var(--fondo); color: var(--texto); border-color: var(--borde); }
+.tema-mercado .informe li { background: rgba(255, 255, 255, 0.04); }
+.tema-mercado .informe li.buena { background: var(--verde-claro); }
+.tema-mercado .informe li.mala { background: var(--rojo-claro); }
+.tema-mercado input[type=range]::-moz-range-track { background: rgba(255, 255, 255, 0.15); }
+.tema-mercado input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), var(--acento)); }
+body.empresa { --borde: rgba(255, 255, 255, 0.12); }
+.tema-mercado .eventos { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+/* Puntos de color de las empresas */
+.punto { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: middle; flex-shrink: 0; }
+.punto.grande { width: 26px; height: 26px; }
+.punto.enorme { width: 70px; height: 70px; margin-bottom: 10px; box-shadow: 0 0 24px var(--color, transparent); }
+
+/* Tarjetas de empresa (panel del profe y resumen) con su color */
+.empresa-tarjeta { background: var(--fondo); border-color: var(--tarjeta); }
+.empresa-tarjeta .indicador { background: var(--tarjeta); }
+.empresa-tarjeta .boton.principal { color: var(--sobre-acento, #fff); }
+.empresa-tarjeta.confirmado { border-color: var(--verde); box-shadow: 0 0 22px rgba(31, 179, 107, 0.5); }
+.empresa-tarjeta.quebrada, .fila-empresa.quebrada { opacity: 0.55; }
+body.empresa .indicador { background: var(--fondo); }
+
+.empezar { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; border: 2px solid var(--acento); }
+.empezar p { margin: 0; color: var(--suave); }
+
+/* Reloj de la ronda: la barra se vacía con una animación CSS */
+.tiempo { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+.tiempo-barra { flex: 1; height: 10px; border-radius: 999px; background: rgba(127, 127, 127, 0.25); overflow: hidden; min-width: 120px; }
+.tiempo-barra i { display: block; height: 100%; background: var(--acento); border-radius: 999px;
+    width: var(--inicio); animation-name: vaciar; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes vaciar { from { width: var(--inicio); } to { width: 0; } }
+.login .tiempo { justify-content: center; margin: 12px 0; }
+
+/* Activos (niveles 0 a 5) */
+.activos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.activo { display: grid; gap: 4px; }
+.activo small { color: var(--suave); }
+.nivel { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.nivel i { display: block; height: 100%; background: var(--acento); }
+
+/* Pared del mercado */
+.mercado-grafico { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: 30px; align-items: center; }
+svg.tarta { width: 100%; }
+.tarta-total { font-size: 34px; font-weight: 700; fill: var(--texto); }
+.tarta-texto { font-size: 15px; fill: var(--suave); }
+.leyenda-empresas { display: grid; gap: 12px; }
+.fila-empresa { display: grid; grid-template-columns: auto 1fr auto auto; gap: 14px; align-items: center;
+    background: var(--fondo); border-left: 8px solid var(--color); padding: 14px 18px; }
+.fila-empresa small { display: block; color: var(--suave); }
+.fila-empresa .punto { width: 22px; height: 22px; }
+.cuota-grande { font-size: 2.2rem; font-weight: 700; }
+.evolucion-titulo { margin: 12px 0 6px; color: var(--suave); }
+.barra-cuotas { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: var(--fondo); }
+.barra-cuotas span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700;
+    font-size: 0.9rem; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.ganadora { font-size: 1.3rem; }
+@media (max-width: 760px) { .mercado-grafico { grid-template-columns: 1fr; } }
