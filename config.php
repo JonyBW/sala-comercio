@@ -4,7 +4,7 @@
 //  Cada juego tiene además su propio config.php en su carpeta.
 // =====================================================================
 
-const PASSWORD_PROFE = 'cambiame';   // <-- CAMBIA ESTA CONTRASEÑA (vale para todos los juegos)
+const PASSWORD_PROFE = '1234';   // <-- CAMBIA ESTA CONTRASEÑA (vale para todos los juegos)
 const REFRESCO       = 3;            // segundos entre recargas de las pantallas
 const CARPETA_DATOS  = __DIR__ . '/datos';
 
