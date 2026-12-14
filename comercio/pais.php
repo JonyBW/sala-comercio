@@ -161,16 +161,7 @@ VistaComercio::cabecera($pais->getNombre() . ' · Año ' . $partida->getAnio());
         <p class="aviso malo">El profesor cerró el año antes de que confirmarais. Mirad lo que ha pasado y decidid para este año.</p>
     <?php endif; ?>
 
-    <?php if ($evento): ?>
-        <div class="aviso malo evento-elegido">
-            <span class="icono-grande"><?= $evento->getIcono() ?></span>
-            <div>
-                <strong>⚠️ Este año: <?= VistaComercio::e($evento->getNombre()) ?></strong>
-                <p><?= VistaComercio::e($evento->getDescripcion()) ?></p>
-                <p class="nota">Se aplicará al cerrar el año <?= $partida->getAnio() ?>. ¿Cambia algo vuestra decisión?</p>
-            </div>
-        </div>
-    <?php endif; ?>
+    <?= VistaComercio::iframeFranja('aviso.php?t=' . urlencode($token)) ?>
 
     <section class="tarjeta">
         <h2>Cómo está tu país</h2>

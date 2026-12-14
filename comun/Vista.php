@@ -32,7 +32,9 @@ class Vista
             echo '<meta http-equiv="refresh" content="' . (int) $refresco . '">';
         }
         echo '<title>' . self::e($titulo) . '</title>';
-        echo '<link rel="stylesheet" href="' . self::e($base) . 'css/estilo.css">';
+        // ?v=fecha del archivo: si el CSS cambia, el navegador lo vuelve a descargar en vez de usar el viejo
+        $version = @filemtime(dirname(__DIR__) . '/css/estilo.css');
+        echo '<link rel="stylesheet" href="' . self::e($base) . 'css/estilo.css?v=' . $version . '">';
         echo '</head><body class="' . self::e($claseBody) . '"' . ($estiloBody ? ' style="' . self::e($estiloBody) . '"' : '') . '>';
     }
 
@@ -63,6 +65,41 @@ class Vista
                 . self::e($linea['texto']) . '</li>';
         }
         return $html . '</ul>';
+    }
+
+    // ---- Franja de "última hora" ----
+    // Es una página pequeña que va dentro de un <iframe> en el panel de cada grupo.
+    // Solo se recarga la franja (cada REFRESCO segundos), así el panel no pierde lo que se está moviendo.
+
+    // El <iframe> que se pone en el panel
+    public static function iframeFranja($src)
+    {
+        return '<iframe class="franja-iframe" src="' . self::e($src) . '" title="Última hora" scrolling="no"></iframe>';
+    }
+
+    // La página de la franja. $evento = [icono, nombre, descripción] o null | $fijo = texto fijo a la derecha (por ejemplo, el reloj)
+    public static function paginaFranja($evento, $fijo = '', $claseBody = '', $estiloBody = '')
+    {
+        self::cabecera('Última hora', REFRESCO, trim('franja ' . $claseBody), '../', $estiloBody);
+        if ($evento) {
+            [$icono, $nombre, $descripcion] = $evento;
+            $texto = $icono . ' ' . $nombre . ': ' . $descripcion . ' · ¿Cambia algo vuestra decisión?';
+            // Tiempo que tarda en cruzar (más largo cuanto más texto)
+            $duracion = round(8 + mb_strlen($texto) * 0.16, 1);
+            // Al recargar, la animación sigue por donde iba (se calcula con la hora del servidor)
+            $retraso = -round(fmod(microtime(true), $duracion), 2);
+            echo '<div class="franja-caja hay-evento"><span class="franja-etiqueta">⚠️ ÚLTIMA HORA</span>'
+                . '<div class="franja-texto"><span style="animation-duration:' . $duracion . 's;animation-delay:' . $retraso . 's">'
+                . self::e($texto) . '</span></div>';
+        } else {
+            echo '<div class="franja-caja"><span class="franja-etiqueta tranquila">🌐 ÚLTIMA HORA</span>'
+                . '<div class="franja-texto"><em>Sin eventos por ahora</em></div>';
+        }
+        if ($fijo !== '') {
+            echo '<span class="franja-fija">' . $fijo . '</span>';
+        }
+        echo '</div>';
+        self::pie();
     }
 
     // Pantalla de contraseña del profesor (igual en todos los juegos)

@@ -194,7 +194,7 @@ VistaMercado::cabecera($empresa->getNombre() . ' · Ronda ' . $partida->getRonda
            Invertid menos o pedid más préstamo.</p>
     <?php endif; ?>
 
-    <?php $avisoEvento(); ?>
+    <?= VistaMercado::iframeFranja('aviso.php?t=' . urlencode($token)) ?>
 
     <?php if ($partida->esUltimaRonda()): ?>
         <p class="aviso">🏁 <strong>Última ronda.</strong> Las inversiones ya no tendrán tiempo de notarse y al final se devuelve toda la deuda.</p>
